@@ -1,0 +1,10 @@
+/* Build vs Buy V2 (Nov 19), on top of round 1, from Teresa's comments:
+   - each sentence of the headline on its own line;
+   - more room between the questions and the closing panel. */
+.bvb-v2 .section_hero .heading-style-h1 { max-width:none; }
+.bvb-v2 #hero-title span { display:block; white-space:nowrap; }
+.bvb-v2 .bvb-faq { padding-bottom:clamp(72px,7vw,120px); }
+.bvb-v2 .demo-section { padding-top:clamp(72px,7vw,120px); }
+@media (max-width:767px) {
+  .bvb-v2 #hero-title span { white-space:normal; }
+}

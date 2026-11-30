@@ -4,6 +4,18 @@ Newest first. Each entry says what changed since the one below it, so you
 only need to update what's listed. (This file was CHANGELOG.md until
 November 16.)
 
+## November 30, 2026: Build vs Buy (since November 19, Product updates body styles)
+
+- **New: Build vs Buy** (`build-vs-buy/index.html`), V2, approved for dev by
+  Teresa on November 30. Build it on a Webflow branch and keep it unpublished
+  until Hunter's go. It reuses Hire Pave Agent's hero, chapter heads and
+  reason rows (`src/hire-pave-agent.css`, `src/home-hero.*`,
+  `src/hire-agent.js`), plus three new files: `src/build-vs-buy.css`,
+  `src/build-vs-buy-v2.css` and `src/build-vs-buy.js` (the dots and the "who
+  handles it" switch). The README's "Build vs Buy" section walks through it,
+  with the three bits of placeholder copy Pave still has to supply.
+- **Unchanged:** every other page and file.
+
 ## November 19, 2026: Product updates body styles (since November 18, Nav V5)
 
 - **Changed: Product updates, the update body** (`src/updates-v2.css`, the

@@ -75,6 +75,7 @@ pages fall back to system fonts.
 | Use cases | `use-cases/index.html` | [Grid V2](https://pave.kineticstudio.com/designs/pave/site-src/use-cases-grid-v2.html) |
 | Answer a pay complaint (and the seven others) | `use-cases/<id>.html` | [Detail V2](https://pave.kineticstudio.com/designs/pave/site-src/use-case-v2.html?case=pay-complaint) |
 | Hire Pave Agent | `hire-pave-agent/index.html` | [V7](https://pave.kineticstudio.com/?project=pave&view=designs&design=hire-pave-agent%2F07-Pave-Hire-Pave-Agent-V7.html) |
+| Build vs Buy | `build-vs-buy/index.html` | [V2](https://pave.kineticstudio.com/?project=pave&view=designs&design=build-vs-buy%2F02-Pave-Build-vs-Buy-V2.html) |
 | Insights | `insights/index.html` | [Hub, Glow V2](https://pave.kineticstudio.com/?project=pave&view=designs&design=insights%2Fround-5%2F01-Pave-Insights-Hub-Glow-V2.html) |
 | Articles | `insights/articles/index.html` | [Articles, Glow V2](https://pave.kineticstudio.com/?project=pave&view=designs&design=insights%2Fround-5%2F02-Pave-Insights-Articles-Glow-V2.html) |
 | Guides & reports | `insights/guides-and-reports/index.html` | [Guides and Reports, Glow V2](https://pave.kineticstudio.com/?project=pave&view=designs&design=insights%2Fround-5%2F03-Pave-Insights-Guides-and-Reports-Glow-V2.html) |
@@ -449,6 +450,48 @@ Code:
   the rest.
 - **Link previews:** `og/hire-pave-agent-og.jpg` and `.mp4`; the tags are in
   the page's head. See "Open Graph" above.
+
+## Build vs Buy
+
+Teresa gave the go for dev on November 30 ("we are all happy with the build
+vs buy page"). V2 is what to build. `build-vs-buy/index.html` is it with the
+markup written in, checked at 1440 and 390 in Chrome and Safari.
+
+**Build it on a Webflow branch and keep it unpublished until Hunter gives the
+go.** The suggested address is `/build-vs-buy`. Once it's live, Tim wants a
+Build vs Buy button in the nav (the spot he marked in #ext-kinetic-pave on
+November 30); that comes after launch.
+
+It's built on Hire Pave Agent's system, so most of it is already in Webflow:
+
+- **Hero:** the same pave.com homepage hero as Hire Pave Agent
+  (`src/home-hero.js`, `src/home-hero.css`), dark blue text, no marquee. The
+  h1 is two spans, one sentence each, each on its own line on desktop
+  (`.bvb-v2 #hero-title span`), wrapping normally on phones.
+- **Sections:** Hire's chapter heads (`ha-chapter`, `ha-section-head`) and
+  reason rows (`ha-reason` with `ha-copy` and `ha-vis`), from
+  `src/hire-pave-agent.css`. The body carries `ha-v2` to `ha-v7` plus `bvb
+  bvb-v2`, so every round's rules apply.
+- **Its own pieces** (`src/build-vs-buy.css`, then `src/build-vs-buy-v2.css`):
+  the Forbes AI 50 dots (`bvb-dots`, 50 dots, 40 filled), the two-column
+  build/buy stack (`bvb-stack` inside a wide `bvb-wide` row), the sources list
+  (`bvb-sources`), the survey numbers (`bvb-stats`, they count up through
+  `[data-count]`), the 7 evaluation questions (`bvb-qs`), the "who handles it"
+  switch (`bvb-seg` + `bvb-events`), the together section, the FAQ
+  (`bvb-faq`, plain `<details>`), the takeaway lines (`bvb-take`) and the
+  closing demo panel.
+- **Script:** `src/build-vs-buy.js` writes the 50 dots and the 6 events, and
+  swaps each event's answer when someone picks "With Pave Agent" or "If you
+  build". The event text lives in the `EVENTS` list at the top of that file;
+  in Webflow it can stay there or move to a CMS list with three fields (the
+  event, Pave's answer, the build answer). `src/hire-agent.js` runs the
+  reveals and the counting numbers.
+
+**Still placeholder copy, for Pave to supply before launch:**
+
+- "[date and list year to be supplied]" under the Forbes AI 50 dots
+- "[Survey date and sample size to be supplied.]" under the survey numbers
+- 2 of the evaluation questions say "Pave's answer to come."
 
 ## Customers: video story cards
 
