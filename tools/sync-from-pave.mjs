@@ -7,6 +7,8 @@
  * build.
  *
  *   PAVE=/path/to/pave-v2 npm run sync
+ *   ONLY=community npm run sync     just the pages under community/; every other
+ *                                   page and every file already in src/ stays as it is
  *
  * 1. Serves pave-v2 and opens each page in headless Chromium twice. Once in
  *    full, scrolled top to bottom, to record every file it loads. Once with
@@ -56,7 +58,7 @@ const IN_LISTS = {'insights-v2.html': 'insights/', 'insights-articles-v2.html': 
 
 // Each page: the prototype page and query, the file here, its name, and an
 // element that shows it has rendered.
-const PAGES = [
+const ALL_PAGES = [
   {src: 'nav-v5.html', query: '?product=panel', out: 'nav/index.html', name: 'Navigation', ready: '.nav-card.pm-panel'},
   {src: 'research-c4.html', query: '', out: 'research/index.html', name: 'Research', ready: '[data-rows] .lg-row'},
   ...POSTS.map(p => ({src: 'research-light-post-v3.html', query: `?post=${p.slug}&from=c4`, out: `research/${p.slug}.html`, name: p.title, ready: '[data-title]:not(:empty)'})),
@@ -94,8 +96,15 @@ const PAGES = [
   // own rules are src/build-vs-buy.css + src/build-vs-buy-v2.css, and
   // src/build-vs-buy.js fills the dots and the "who handles it" switch.
   {src: 'build-vs-buy-v2.html', query: '', out: 'build-vs-buy/index.html', name: 'Build vs Buy', ready: '.bvb-stats'},
+  // Community, approved for dev by Teresa on December 2 (V2, with her and
+  // Sasha's notes). Built on the Insights system; its own rules are
+  // src/community.css. The 3 forms are placeholders for Marketo's.
+  {src: 'community-3.html', query: '', out: 'community/index.html', name: 'Community', ready: '.cm-tiles'},
   ...CASES.map(u => ({src: 'use-case-v2.html', query: `?case=${u.id}&from=grid`, out: `use-cases/${u.id}.html`, name: u.title, ready: '[data-uc-root].is-ready [data-title]:not(:empty)'})),
 ];
+const ONLY = process.env.ONLY;
+const PAGES = ONLY ? ALL_PAGES.filter(p => p.out.startsWith(ONLY)) : ALL_PAGES;
+if (!PAGES.length) throw new Error(`ONLY=${ONLY} matches no page`);
 // Scripts whose only job is writing markup that is now written in.
 const RENDERERS = ['nav-v1.js', 'nav-v2.js', 'research-footer.js', 'research-posts.js', 'research-v3.js', 'agent-result.js'];
 // Held back while the markup is captured: the menus and the motion.
@@ -103,6 +112,12 @@ const BEHAVIOUR = ['nav.js', 'research-v3-animations.js', 'home-hero.js', 'hire-
 // Prototype-only tools: the settings dials and their scripts.
 const DIALS = ['params-dials.js', 'hire-agent-v4.js', 'hire-agent-v5.js'];
 // Hire Pave Agent's stylesheets were layered one round at a time; here they're one file, in the same order.
+const COMMUNITY_CSS = ['community.css', 'community-2.css', 'community-3.css'];
+// The design tokens the Community rules read, so they work on a site that doesn't define them.
+const COMMUNITY_TOKENS = `.cm {
+  --blue: #235cf3; --blue-ultra-light: #f3f8ff; --ink: #101014; --ink-muted: rgba(16, 16, 20, .62);
+  --band-light: #eef2f8; --card-hover: #f5f6f8; --p1-grid-gap: 24px;
+}`;
 // Loaded by the Hire Pave Agent prototype but unused there.
 const HIRE_UNUSED = ['vendor/gsap/gsap.min.js', 'vendor/gsap/ScrollTrigger.min.js', 'vendor/lenis/lenis.min.js', 'mesh.js', 'orb.js', 'agent-orb-living.js', 'agent-orb-presets.js', 'agent-orb-state.js', 'agent-materials.js', 'agent-phase-1-results.js', 'animations.js'];
 const HIRE_CSS = ['hire-agent.css', 'hire-agent-v2.css', 'hire-agent-v3.css', 'hire-agent-v4.css', 'hire-agent-v5.css', 'hire-agent-v6.css', 'hire-agent-v7.css'];
@@ -221,6 +236,8 @@ function finish(html, page) {
   html = html.replace(/<script src="([^"?]+)(?:\?v=[0-9a-f]+)?"[^>]*><\/script>/g, (tag, src) => (RENDERERS.includes(src) ? '' : tag));
   html = html.replace(/<link rel="stylesheet" href="([^"?]+)(?:\?v=[0-9a-f]+)?">/g, (tag, href) => (SKIP.includes(href) ? '' : tag));
   html = html.replace(/<!-- The Agent page result chart, for the Bento's Pave Agent card -->/, '');
+  // Community's three layers are one stylesheet here.
+  if (page.out.startsWith('community/')) html = html.replace(/<link rel="stylesheet" href="community-[23]\.css(?:\?v=[0-9a-f]+)?">\s*/g, '');
   // No dials outside the prototype.
   html = html.replace(/<script src="([^"?]+)(?:\?v=[0-9a-f]+)?"[^>]*><\/script>/g, (tag, src) => (DIALS.includes(src) ? '' : tag));
   html = html.replace(/<script type="module">[\s\S]*?defineParams[\s\S]*?<\/script>/g, '');
@@ -260,24 +277,32 @@ function finish(html, page) {
   }
   if (page.out === 'nav/index.html') html = html.replace(/<title>[^<]*<\/title>/, '<title>Pave navigation</title>');
   if (OG[page.out]) html = html.replace(/(<meta name="description"[^>]*>)/, `$1\n${ogTags(OG[page.out])}`);
-  const runs = page.src.startsWith('build-vs-buy') ? 'src/home-hero.js runs the hero (pave.com\'s own), src/hire-agent.js, src/hire-agent-v3.js and src/hire-agent-v7.js the reveals, the counting numbers and the nav at the top, and src/build-vs-buy.js the dots and the "who handles it" switch' : page.src.startsWith('hire-agent') ? 'src/home-hero.js runs the hero (pave.com\'s own), and src/hire-agent.js, src/hire-agent-v3.js and src/hire-agent-v7.js the reveals, the logo wall and the nav at the top' : page.src.startsWith('nav') ? 'nothing else runs' : page.src.startsWith('calculator') ? 'src/calculator-ui.js runs the calculator from src/calculator-data.json (with src/calculator-v21.js, the math), and src/research-v3-animations.js the motion' : page.src.startsWith('insights') ? 'src/insights.js runs the lists, the filters and Show more from src/insights-data.json, and src/research-v3-animations.js the motion' : page.src.startsWith('customers') ? 'src/customers-v2.js writes the grid and runs See more and the hover previews' : /^updates?-v/.test(page.src) ? 'src/updates-v2.js writes the feed or the update from src/updates-v2-data.js and plays the videos, and src/research-v3-animations.js the motion' : page.src.startsWith('use-case') ? 'src/use-cases.js runs the filters and the copy button from src/use-cases-data.json, and src/research-v3-animations.js the motion' : 'src/research-v3-animations.js the motion';
+  const runs = page.src.startsWith('build-vs-buy') ? 'src/home-hero.js runs the hero (pave.com\'s own), src/hire-agent.js, src/hire-agent-v3.js and src/hire-agent-v7.js the reveals, the counting numbers and the nav at the top, and src/build-vs-buy.js the dots and the "who handles it" switch' : page.src.startsWith('hire-agent') ? 'src/home-hero.js runs the hero (pave.com\'s own), and src/hire-agent.js, src/hire-agent-v3.js and src/hire-agent-v7.js the reveals, the logo wall and the nav at the top' : page.src.startsWith('nav') ? 'nothing else runs' : page.src.startsWith('calculator') ? 'src/calculator-ui.js runs the calculator from src/calculator-data.json (with src/calculator-v21.js, the math), and src/research-v3-animations.js the motion' : page.src.startsWith('insights') ? 'src/insights.js runs the lists, the filters and Show more from src/insights-data.json, and src/research-v3-animations.js the motion' : page.src.startsWith('customers') ? 'src/customers-v2.js writes the grid and runs See more and the hover previews' : /^updates?-v/.test(page.src) ? 'src/updates-v2.js writes the feed or the update from src/updates-v2-data.js and plays the videos, and src/research-v3-animations.js the motion' : page.src.startsWith('community') ? 'src/research-v3-animations.js the motion; the script at the end only fakes the forms, for Marketo to replace' : page.src.startsWith('use-case') ? 'src/use-cases.js runs the filters and the copy button from src/use-cases-data.json, and src/research-v3-animations.js the motion' : 'src/research-v3-animations.js the motion';
   const note = `<!-- Generated by tools/sync-from-pave.mjs from pave-v2's ${page.src}${page.query}. The markup is written in; src/nav.js mounts the menus and ${runs}. -->`;
   return html.replace(/^<!DOCTYPE html>/i, `<!doctype html>\n${note}`);
 }
 
 async function write(files, markup) {
-  await fs.rm(path.join(ROOT, 'src'), {recursive: true, force: true});
-  for (const dir of ['nav', 'research', 'calculator', 'use-cases', 'hire-pave-agent', 'build-vs-buy', 'insights', 'customers', 'product-updates']) await fs.rm(path.join(ROOT, dir), {recursive: true, force: true});
+  if (!ONLY) await fs.rm(path.join(ROOT, 'src'), {recursive: true, force: true});
+  if (!ONLY) for (const dir of ['community', 'nav', 'research', 'calculator', 'use-cases', 'hire-pave-agent', 'build-vs-buy', 'insights', 'customers', 'product-updates']) await fs.rm(path.join(ROOT, dir), {recursive: true, force: true});
   const copied = [];
   for (const file of [...new Set([...files, ...REFERENCE])].sort()) {
-    if (file.endsWith('.html') || SKIP.includes(file) || DIALS.includes(file) || HIRE_CSS.includes(file) || file.startsWith('shared/') || (HIRE_UNUSED.includes(file) && !['vendor/gsap/gsap.min.js', 'vendor/gsap/ScrollTrigger.min.js', 'vendor/lenis/lenis.min.js', 'mesh.js'].includes(file)) || (RENDERERS.includes(file) && !REFERENCE.includes(file)) || !file) continue;
+    if (file.endsWith('.html') || SKIP.includes(file) || DIALS.includes(file) || HIRE_CSS.includes(file) || COMMUNITY_CSS.includes(file) || file.startsWith('shared/') || (HIRE_UNUSED.includes(file) && !['vendor/gsap/gsap.min.js', 'vendor/gsap/ScrollTrigger.min.js', 'vendor/lenis/lenis.min.js', 'mesh.js'].includes(file)) || (RENDERERS.includes(file) && !REFERENCE.includes(file)) || !file) continue;
     const source = path.join(PAVE, file), target = path.join(ROOT, 'src', file);
     try { await fs.access(source); } catch { continue; }
+    if (ONLY && await fs.access(target).then(() => true, () => false)) continue;
     await fs.mkdir(path.dirname(target), {recursive: true});
     if (TEXT.test(file)) await fs.writeFile(target, (await fs.readFile(source, 'utf8')).replace(STAMP, ''));
     else await fs.copyFile(source, target);
     copied.push(file);
   }
+  if (PAGES.some(p => p.out.startsWith('community/'))) {
+    const parts = [];
+    for (const file of COMMUNITY_CSS) parts.push((await fs.readFile(path.join(PAVE, file), 'utf8')).replace(STAMP, ''));
+    await fs.writeFile(path.join(ROOT, 'src', 'community.css'), await prettier.format(`/* Community (body class \`cm cm2\`), on top of the Insights styles. Generated by tools/sync-from-pave.mjs. */\n${COMMUNITY_TOKENS}\n\n${parts.join('\n\n')}`, {parser: 'css', printWidth: 120}));
+    copied.push('community.css');
+  }
+  if (!ONLY) {
   // Hire Pave Agent's stylesheet: its rounds' files joined in order.
   const hire = [];
   for (const file of HIRE_CSS) hire.push(`/* ── ${file} ── */\n` + (await fs.readFile(path.join(PAVE, file), 'utf8')).replace(STAMP, ''));
@@ -295,12 +320,13 @@ async function write(files, markup) {
   await fs.writeFile(quotes, (await fs.readFile(quotes, 'utf8')).replace(/"media\//g, '"/src/media/'));
   const upData = path.join(ROOT, 'src', 'updates-v2-data.js');
   await fs.writeFile(upData, (await fs.readFile(upData, 'utf8')).replace(/(['"])media\//g, '$1/src/media/'));
+  }
   for (const page of PAGES) {
     const target = path.join(ROOT, page.out);
     await fs.mkdir(path.dirname(target), {recursive: true});
     await fs.writeFile(target, await prettier.format(finish(markup.get(page.out), page), {parser: 'html', printWidth: 120}));
   }
-  const list = PAGES.map(p => `      <li><a href="/${p.out.replace(/index\.html$/, '')}">${p.name}</a></li>`).join('\n');
+  const list = ALL_PAGES.map(p => `      <li><a href="/${p.out.replace(/index\.html$/, '')}">${p.name}</a></li>`).join('\n');
   await fs.writeFile(path.join(ROOT, 'index.html'), `<!doctype html>
 <!-- Generated by tools/sync-from-pave.mjs. -->
 <html lang="en">
@@ -385,6 +411,7 @@ async function verify(browser) {
         if (state.h1 !== 1) say(`expected one h1, found ${state.h1}`);
         if (!state.insights) say('the Insights content did not render');
       }
+      if (page.out.startsWith('community/') && (state.footers !== 1 || state.h1 !== 1)) say(`expected one footer and one h1, found ${state.footers} and ${state.h1}`);
       if (page.out.startsWith('use-cases/') && state.footers !== 1) say(`expected one footer, found ${state.footers}`);
       if (page.out === 'use-cases/index.html' && state.tiles !== CASES.length) say(`expected ${CASES.length} use cases, found ${state.tiles}`);
       if (page.out === 'research/index.html' && state.rows !== POSTS.length) say(`expected ${POSTS.length} rows, found ${state.rows}`);

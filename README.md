@@ -24,6 +24,7 @@ Webflow, so these get built in Webflow now. They'd like to review next week.
 | Insights (four main pages) | [Glow V2](https://pave.kineticstudio.com/?project=pave&view=designs&design=insights%2Fround-5%2F01-Pave-Insights-Hub-Glow-V2.html) | Not started | Restyle of the existing Insights, Articles, Guides & Reports and Events & Webinars pages, approved November 4 (Teresa, for the team). `insights/`. See "Insights" |
 | Insights article, customer story | [Article V2](https://pave.kineticstudio.com/?project=pave&view=designs&design=insights%2Fround-2%2F05-Pave-Insights-Article-V2.html), [Customer Story V2](https://pave.kineticstudio.com/?project=pave&view=designs&design=insights%2Fround-2%2F08-Pave-Insights-Customer-Story-V2.html) | Not started | Restyle of the Blog Posts and Case Studies templates. `insights/articles/<slug>.html`, `insights/customer-stories/<slug>.html` |
 | Customers: quotes as cards (V2) | [V2](https://studio.kineticstudio.com/?project=pave&view=playground&work=customers&frame=designs%2Fcustomers%2F02-Pave-Customers-V2.html) | Approved by Tim December 2, live by the morning of December 3 | The live Customers page plus quote cards; the quote carousel goes. `customers/index.html` |
+| Community | [V2](https://studio.kineticstudio.com/?project=pave&view=playground&work=community&frame=designs%2Fcommunity%2F02-Pave-Community-V2.html) | Approved for dev by Teresa December 2 | New page. The 3 forms wait on Bekka's Marketo forms. `community/index.html`. See "Community" |
 | Product updates | [Round three](https://pave.kineticstudio.com/?project=pave&view=designs&design=product-updates%2F04-Pave-Product-Updates-V3.html) | Not started | New page and CMS collection, design approved for dev November 16 (Teresa); Pave's content is still to come. `product-updates/index.html`, one `product-updates/<id>.html` per update. See "Product updates" |
 
 The design links open each page on its own. On the review site the research
@@ -72,6 +73,7 @@ pages fall back to system fonts.
 | Equity benchmarks | `research/pave-transforms-equity-compensation-benchmarks-using-machine-learning.html` | [Split Header V3](https://pave.kineticstudio.com/designs/pave/site-src/research-light-post-v3.html?post=pave-transforms-equity-compensation-benchmarks-using-machine-learning) |
 | No number or image | `research/text-only.html` | [Text Only](https://pave.kineticstudio.com/designs/pave/site-src/research-light-post-v3.html?without=figure,image) |
 | Value calculator | `calculator/index.html` | [Four Questions V2](https://pave.kineticstudio.com/designs/pave/site-src/calculator-questions-v2.html) |
+| Community | `community/index.html` | [V2](https://studio.kineticstudio.com/?project=pave&view=playground&work=community&frame=designs%2Fcommunity%2F02-Pave-Community-V2.html) |
 | Use cases | `use-cases/index.html` | [Grid V2](https://pave.kineticstudio.com/designs/pave/site-src/use-cases-grid-v2.html) |
 | Answer a pay complaint (and the seven others) | `use-cases/<id>.html` | [Detail V2](https://pave.kineticstudio.com/designs/pave/site-src/use-case-v2.html?case=pay-complaint) |
 | Hire Pave Agent | `hire-pave-agent/index.html` | [V7](https://pave.kineticstudio.com/?project=pave&view=designs&design=hire-pave-agent%2F07-Pave-Hire-Pave-Agent-V7.html) |
@@ -569,6 +571,56 @@ sit exactly as they do today).
 - Seven stories have videos today; their IDs are the ones already embedded in
   each story (listed at the top of `src/customers-video.js`).
 
+## Community
+
+Teresa moved this to dev on December 2, after Tim, Sasha and she signed off.
+`community/index.html` is the page with its markup written in, checked at 1440
+and 390.
+
+**Build it on a Webflow branch and keep it unpublished until Hunter gives the
+go.** The suggested address is `/community`, which is free.
+
+It uses the Insights pages' system, which is already live, so start from those
+classes:
+
+- **Hero:** the Insights hero with the Glow V2 gradient (`.in-hero`, the
+  `inGlow2` canvas from `src/mesh.js`), a wider intro so it holds 2 lines on
+  desktop, the jump links (`.in-jump`), then 3 photos (`.cm-photos`).
+- **Dinners & roundtables:** the Events & Webinars rows (`.lg-row.in-event`).
+- **Nav and footer:** the site's own. The footer's mailing list panel
+  (`.footer-cta`) is hidden on this page, because the page has its own signup.
+
+Its own rules are one file, `src/community.css`:
+
+- **Comp leaders email group** (`.cm-split`): the copy on the left, a form card
+  (`.cm-form`) on the right.
+- **Dinner request** (`.cm-form--wide`): the same form in one row on desktop, 2
+  columns on tablets, 1 on phones.
+- **Events:** 2 photo cards (`.cm-feature`), then 6 industry events (`.cm-card`).
+- **Join the conversation online** (`.cm-join--tiles`): the email form beside 6
+  social tiles (`.cm-tile`).
+
+**Colours and fonts.** `src/community.css` starts with the 7 tokens it reads, set
+on `.cm`, so nothing depends on variables the Webflow site doesn't have. It sets
+no font family: everything inherits, so the page needs Aeonik on its wrapper, as
+on the Insights pages.
+
+**The 3 forms.** Hunter has asked Pave for Marketo forms. Until they arrive,
+build the form cards with the fields below and leave them unconnected. The
+script at the end of the reference only fakes the thank-you.
+
+| Form | Fields | Button |
+| --- | --- | --- |
+| Comp leaders email group | Name, work email, LinkedIn profile | Request an invite |
+| Bring a dinner to your city | Name, work email, LinkedIn profile, industry | Send request |
+| Join the conversation online | Work email | Subscribe |
+
+Style Marketo's markup to match, as on the live demo forms: filled fields 48px
+tall with a 10px radius, labels above, a blue focus ring, and "Thanks! We'll be
+in touch." in the card after it's sent.
+
+**Images:** `src/media/community/`, 4 photos from Pave.
+
 ## Product updates
 
 A new page for what's new in Pave, like fin.ai/updates. Teresa approved the
@@ -721,6 +773,7 @@ order (dates are optional, so don't sort on date alone).
 
 ```sh
 PAVE=~/Developer/kinetic/pave-v2 npm run sync
+ONLY=community npm run sync   # one page, leaving every other file alone
 ```
 
 It rebuilds the pages from the prototype, then loads each one at 1440 and

@@ -4,6 +4,20 @@ Newest first. Each entry says what changed since the one below it, so you
 only need to update what's listed. (This file was CHANGELOG.md until
 November 16.)
 
+## December 2, 2026 (2): Community (since December 2, Customers quotes as cards)
+
+- **New: Community** (`community/index.html`), approved for dev by Teresa on
+  December 2. Build it on a Webflow branch and keep it unpublished until
+  Hunter's go. It uses the live Insights pages' hero, rows and bands, plus one new
+  stylesheet, `src/community.css`, and 4 photos in `src/media/community/`. The
+  README's "Community" section walks through it.
+- **One link differs from the first design:** Consero took down its Total Rewards
+  Forum page, so that card goes to Consero's events page.
+- **Waiting on Pave:** 3 Marketo forms. The README lists each form's fields, so
+  the form cards can be built now and connected later.
+- **Unchanged:** every other page and file. The new stylesheet carries its own
+  colour tokens, so it has no undefined variables on the Webflow site.
+
 ## December 2, 2026: Customers quotes as cards, Build vs Buy in the nav (since November 30, Build vs Buy)
 
 Both are for pave.com by the morning of December 3.
