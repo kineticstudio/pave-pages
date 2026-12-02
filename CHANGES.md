@@ -4,6 +4,28 @@ Newest first. Each entry says what changed since the one below it, so you
 only need to update what's listed. (This file was CHANGELOG.md until
 November 16.)
 
+## December 2, 2026: Customers quotes as cards, Build vs Buy in the nav (since November 30, Build vs Buy)
+
+Both are for pave.com by the morning of December 3.
+
+- **Changed: Customers** (`customers/index.html`) is now V2, approved by Tim on
+  December 2. The quotes from the "Why teams buy Pave." carousel are cards in
+  the story grid, and the carousel section goes. 5 quotes show on load; See more
+  adds the other 13 with the older stories. New files: `src/customers-v2.js`
+  (the content, in order, and the card markup in `quote()`),
+  `src/customers-v2.css` (the quote card, its sizes and colours) and
+  `src/media/customer-quotes/` (logos and photos). `src/customers-v2.js`
+  replaces `src/customers-video.js`. The README's "Customers" section has the
+  details and one way to build it with your two collections.
+- **New: a Build vs Buy button in the nav**, in the Product menu's Pave Agent
+  panel, right of Hire Pave Agent, linking to `/build-vs-buy`. It isn't in the
+  reference nav; the README's "Build vs Buy" section describes it.
+- **Build vs Buy can go live with its 3 placeholders hidden:** the "as of [date
+  and list year...]" line, the bracketed part of the survey source, and the 2
+  "Pave's answer to come." lines.
+- **Unchanged:** the video cards, the rest of the live Customers page, and every
+  other page here.
+
 ## November 30, 2026: Build vs Buy (since November 19, Product updates body styles)
 
 - **New: Build vs Buy** (`build-vs-buy/index.html`), V2, approved for dev by

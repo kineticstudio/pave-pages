@@ -23,7 +23,7 @@ Webflow, so these get built in Webflow now. They'd like to review next week.
 | Hire Pave Agent | [V7](https://pave.kineticstudio.com/?project=pave&view=designs&design=hire-pave-agent%2F07-Pave-Hire-Pave-Agent-V7.html) | Not started | Tim approved it November 6 (V6, with Teresa's notes, which are V7). `hire-pave-agent/index.html`. See "Hire Pave Agent" |
 | Insights (four main pages) | [Glow V2](https://pave.kineticstudio.com/?project=pave&view=designs&design=insights%2Fround-5%2F01-Pave-Insights-Hub-Glow-V2.html) | Not started | Restyle of the existing Insights, Articles, Guides & Reports and Events & Webinars pages, approved November 4 (Teresa, for the team). `insights/`. See "Insights" |
 | Insights article, customer story | [Article V2](https://pave.kineticstudio.com/?project=pave&view=designs&design=insights%2Fround-2%2F05-Pave-Insights-Article-V2.html), [Customer Story V2](https://pave.kineticstudio.com/?project=pave&view=designs&design=insights%2Fround-2%2F08-Pave-Insights-Customer-Story-V2.html) | Not started | Restyle of the Blog Posts and Case Studies templates. `insights/articles/<slug>.html`, `insights/customer-stories/<slug>.html` |
-| Customers: video story cards | [Video Story Cards](https://pave.kineticstudio.com/?project=pave&view=designs&design=customers%2F01-Pave-Customers-Video-Story-Cards.html) | Not started | Approved November 16 (Teresa). Adds video cards to the live Customers page. `customers/index.html`. See "Customers: video story cards" |
+| Customers: quotes as cards (V2) | [V2](https://studio.kineticstudio.com/?project=pave&view=playground&work=customers&frame=designs%2Fcustomers%2F02-Pave-Customers-V2.html) | Approved by Tim December 2, live by the morning of December 3 | The live Customers page plus quote cards; the quote carousel goes. `customers/index.html` |
 | Product updates | [Round three](https://pave.kineticstudio.com/?project=pave&view=designs&design=product-updates%2F04-Pave-Product-Updates-V3.html) | Not started | New page and CMS collection, design approved for dev November 16 (Teresa); Pave's content is still to come. `product-updates/index.html`, one `product-updates/<id>.html` per update. See "Product updates" |
 
 The design links open each page on its own. On the review site the research
@@ -459,8 +459,11 @@ markup written in, checked at 1440 and 390 in Chrome and Safari.
 
 **Build it on a Webflow branch and keep it unpublished until Hunter gives the
 go.** The suggested address is `/build-vs-buy`. Once it's live, Tim wants a
-Build vs Buy button in the nav (the spot he marked in #ext-kinetic-pave on
-November 30); that comes after launch.
+Build vs Buy button in the nav, and as of December 2 he wants both by the
+morning of December 3. It goes in the Product menu's Pave Agent panel, to the
+right of the Hire Pave Agent button (`.pp-cta`), and links to `/build-vs-buy`.
+Same size and radius as that button, with `rgba(255, 255, 255, .14)` behind white
+text so Hire Pave Agent stays first. On phones it sits under it.
 
 It's built on Hire Pave Agent's system, so most of it is already in Webflow:
 
@@ -493,12 +496,54 @@ It's built on Hire Pave Agent's system, so most of it is already in Webflow:
 - "[Survey date and sample size to be supplied.]" under the survey numbers
 - 2 of the evaluation questions say "Pave's answer to come."
 
-## Customers: video story cards
+## Customers: quotes as cards (V2)
+
+Tim approved this on December 2 and wants it live by the morning of December 3.
+It's the live Customers page (pave.com/customers) with one change: the quotes in
+the "Why teams buy Pave." carousel become cards in the story grid, and the dark
+carousel section (`.section_quotes`) goes. The hero, the video cards, the logo
+wall and the demo section stay exactly as they are (the reference shows a still
+of the hero and leaves out the last two).
+
+`customers/index.html` is the reference. `src/customers-v2.js` holds the content
+in order (`FIRST` is what shows on load, `MORE` is what See more adds) and
+`src/customers-v2.css` has the new rules. It loads after
+`src/customers-video.css`, which is the live grid's own CSS.
+
+- **The quote card** (`.cs-card2--quote`): the company's logo, the quote, then
+  the person's photo, name and role. It's a `.cs-card2`, so it shares the
+  grid's radius and the story titles' type.
+- **Three sizes** (`data-span`): `tall` is 1 column by 2 rows, for short quotes;
+  `big` is 2 columns by 2 rows, for long ones; `full` is the whole row, used
+  once, for the last card. On tablets `big` is the full width, and on phones
+  every card is one column at its own height.
+- **Four colours** (`data-tone`): green `#0fcf52`, mint `#d5f3d0`, purple
+  `#a46fef`, light blue `#cfe2ff`.
+- **Logos:** a wide logo sits alone in a white tile (`.cs2-wordmark`). A square
+  mark gets the tile plus the company's name, like the story cards. The trimmed
+  files are in `src/media/customer-quotes/`.
+- **Links:** Databricks, Xero, Ancestry, Workato and Clio have stories, so
+  their quote cards open them and show the corner arrow. The others aren't links
+  and don't lift on hover.
+- **The content:** 18 quotes, word for word. The carousel had 2 from the same
+  person at Clio and at Grammarly; the shorter one is used. LaunchDarkly's has
+  no name, so it shows the role and the company.
+
+**One way to build it in Webflow.** The stories and the quotes can stay in their
+own collections. Put both Collection Lists inside `.px-cs-grid`, set each list's
+wrapper and list to `display: contents`, and give both collections 3 fields: Grid
+order (a number, used as the item's CSS `order`), Size and, for quotes, Colour.
+The order of `FIRST` then `MORE` is the Grid order, 1 to 39. The grid's
+`grid-auto-flow: dense` keeps it free of gaps at every width, as long as that
+order is kept. Show items 1 to 19 on load and the rest on See more, in place of
+the current pagination.
+
+### The video cards (live since November)
 
 Teresa approved this on November 16. It's the live Customers page
 (pave.com/customers), the same fourteen stories in the same sizes and order,
 with one change: every story that has a video gets a video card. Nothing else
-on the page changes. `customers/index.html` is the reference; the card markup
+on the page changes. The card markup
 and the hover preview are in `src/customers-video.js` and
 `src/customers-video.css` (the live grid's own CSS is copied in so the cards
 sit exactly as they do today).
@@ -523,8 +568,6 @@ sit exactly as they do today).
   normal card.
 - Seven stories have videos today; their IDs are the ones already embedded in
   each story (listed at the top of `src/customers-video.js`).
-
-Build it on a Webflow branch and don't publish until Hunter gives the go.
 
 ## Product updates
 
