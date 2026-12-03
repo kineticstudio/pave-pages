@@ -46,20 +46,20 @@
   },
   "page": {
     "kicker": "Value calculator",
-    "title": "Use Pave to build confidence in every compensation decision",
+    "title": "Answer 4 questions to see what Pave is worth to your company",
     "intro": "Compensation is most companies' single largest expense, and we built this to estimate what precise market data, an end-to-end comp platform, and an AI compensation agent are worth against that spend.",
     "totalLabel": "Total value of Pave / yr",
     "share": "**{share}** of your {spend} annual comp spend",
     "math": "How it's worked out",
     "announce": "Total value of Pave {totalFull} a year, {share} of your compensation spend.",
     "disclaimer": "This is an estimate of the **value** Pave can create, not its price. Pave's cost is a small fraction of this. Speak with a Pave representative for a tailored pricing estimate.",
-    "lead": "The world's best compensation leaders use Pave to stay in control of these key four questions:",
+    "lead": "The world's best compensation leaders use Pave to stay in control of these 4 key questions:",
     "gate": "requires 200+ employees",
     "gateNote": "Adherence and Understanding need Pave products that start at 200 employees.",
     "valueLabel": "estimated value of Pave / year",
     "risk": "The risk without Pave",
     "cta": {
-      "title": "Want these four answers run against your actual comp data?",
+      "title": "Want these 4 answers run against your actual comp data?",
       "text": "A Pave representative will replace every assumption on this page with your real headcount, bands, and cycle load, then give you a tailored pricing estimate.",
       "button": "Get a tailored estimate"
     }

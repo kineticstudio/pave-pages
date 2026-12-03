@@ -66,7 +66,7 @@ const ALL_PAGES = [
   // The value calculator stays live: src/calculator-ui.js fills and runs it
   // from src/calculator-data.json, so its scripts stay; the markup is written
   // in as it first renders (Matt's defaults), once the numbers have counted up.
-  {src: 'calculator-questions-v2.html', query: '', out: 'calculator/index.html', name: 'Value calculator', ready: '[data-calculator].is-ready', settle: 2000},
+  {src: 'calculator-questions-v3.html', query: '', out: 'calculator/index.html', name: 'Value calculator', ready: '[data-calculator].is-ready', settle: 2000},
   // The use cases stay live too: src/use-cases.js runs the filters and the
   // copy button from src/use-cases-data.json; the markup is written in.
   {src: 'use-cases-grid-v2.html', query: '', out: 'use-cases/index.html', name: 'Use cases', ready: '[data-uc-root].is-ready .uc-tile'},
@@ -255,7 +255,7 @@ function finish(html, page) {
   html = html.replace(/\b(href|src|poster)="([^"]*)"/g, (all, attr, value) => `${attr}="${relink(value)}"`);
   html = html.replace(STAMP, '');
   // The calculator fetches its data file from wherever the page sits.
-  html = html.replace(/data-calculator="calculator-data\.json"/, 'data-calculator="/src/calculator-data.json"');
+  html = html.replace(/data-calculator="calculator-questions-v3-data\.json"/, 'data-calculator="/src/calculator-data.json"');
   // The use cases fetch their data from here and link to these pages.
   if (page.src.startsWith('use-case')) {
     html = html.replace(/data-uc-root="use-cases-data\.json"/, 'data-uc-root="/src/use-cases-data.json"');
@@ -295,6 +295,12 @@ async function write(files, markup) {
     if (TEXT.test(file)) await fs.writeFile(target, (await fs.readFile(source, 'utf8')).replace(STAMP, ''));
     else await fs.copyFile(source, target);
     copied.push(file);
+  }
+  // The calculator's data keeps one name here from version to version.
+  if (PAGES.some(p => p.out.startsWith('calculator/'))) {
+    await fs.copyFile(path.join(PAVE, 'calculator-questions-v3-data.json'), path.join(ROOT, 'src', 'calculator-data.json'));
+    await fs.rm(path.join(ROOT, 'src', 'calculator-questions-v3-data.json'), {force: true});
+    copied.push('calculator-data.json');
   }
   if (PAGES.some(p => p.out.startsWith('community/'))) {
     const parts = [];

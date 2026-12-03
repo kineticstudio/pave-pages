@@ -4,6 +4,26 @@ Newest first. Each entry says what changed since the one below it, so you
 only need to update what's listed. (This file was CHANGELOG.md until
 November 16.)
 
+## December 3, 2026 (3): the value calculator, V3 (since October 20, V2)
+
+Approved by Pave (Teresa and Tim) on December 3. It updates the V2 page that's in
+draft in Webflow. Keep it in draft: nothing is published until Pave's last look
+and Hunter's go.
+
+- **Changed: `calculator/index.html`.** The questions are numbered 1 to 4, the CFO
+  talk track sits closed under the sliders, and "Your results" (the total and its
+  breakdown) is above "Get a tailored estimate".
+- **Removed from the page:** the line above question 2 (`cq-lead`) and the product
+  tags on questions 2, 3 and 4 (`cchips`).
+- **New: `src/calculator-questions-v3.css`**, loaded after `calculator-v21.css`.
+- **Changed: `src/calculator-data.json`**, 3 lines of copy: `page.title`,
+  `page.cta.title` and `page.lead` (no longer shown). No number changed.
+- **Unchanged:** `src/calculator-v21.js`, `src/calculator-ui.js`,
+  `src/calculator-v21.css`, the share image and video, and every other page. The
+  nav in `calculator/index.html` is now the one that's live, so leave the site's as it is.
+- The README's "The value calculator" section lists each change and the numbers
+  to check.
+
 ## December 3, 2026 (2): a link for each Articles category (since December 3, Community staging check)
 
 Pave's engineers are starting a blog, and Sasha needs a link that opens Articles

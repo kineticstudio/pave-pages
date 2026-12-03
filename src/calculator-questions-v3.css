@@ -1,0 +1,20 @@
+/* Calculator, 4 questions V3 (Teresa's Studio comments on V2, Nov 23):
+   each question is numbered, and the talk track opens like the risk notes. */
+.cq-num { margin-bottom: 14px; font-size: clamp(32px, 3vw, 44px); line-height: 1; letter-spacing: -.02em; color: var(--blue); font-variant-numeric: tabular-nums; }
+.ct--fold { padding: 0; }
+.ct--fold > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px; cursor: pointer; }
+.ct--fold > summary::-webkit-details-marker { display: none; }
+.ct--fold .cr-more::after { content: 'More'; }
+.ct--fold[open] .cr-more::after { content: 'Less'; }
+.ct--fold .ct-quote { margin-top: 0; padding: 0 20px; }
+.ct--fold .ct-copy { margin: 16px 20px 20px; }
+
+/* Dec 2 (Tim's comments): the talk track under the sliders, no line above question 2, and the results at the end. */
+.calc--questions .cq-main .ct--fold { margin-top: 14px; }
+.calc--questions .cq-main .ct--fold + .cr { margin-top: 14px; }
+.calc--questions .cq-list .cq-q:first-child { margin-top: 0; border-top: 0; }
+.cq-results { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--p1-grid-gap); align-items: end; margin-bottom: clamp(64px, 7vw, 112px); }
+.cc .cq-results .cq-total-label { margin-top: 28px; font-size: 15px; }
+.cc .cq-results .cq-total-fig { max-width: none; margin-top: 10px; font-size: clamp(64px, 7.2vw, 116px); line-height: .92; color: var(--blue); }
+.cq-results .cq-sum { margin-top: 0; }
+@media (max-width: 991px) { .cq-results { grid-template-columns: minmax(0, 1fr); gap: 36px; } .cc .cq-results .cq-total-fig { font-size: clamp(56px, 15vw, 88px); } }

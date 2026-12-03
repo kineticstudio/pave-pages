@@ -17,7 +17,7 @@ Webflow, so these get built in Webflow now. They'd like to review next week.
 | Research index | [Research Index Ruled V4](https://pave.kineticstudio.com/designs/pave/site-src/research-c4.html) | Built; October 20 changes to make | New static page, listing a new Research posts CMS collection. `research/index.html` |
 | Research post | [Research Post Split Header V3](https://pave.kineticstudio.com/designs/pave/site-src/research-light-post-v3.html) | Built; October 20 changes to make | The collection's template page. `research/<slug>.html`, one per post |
 | Research post, no number or image | [Text Only](https://pave.kineticstudio.com/designs/pave/site-src/research-light-post-v3.html?without=figure,image) | | The same template for a post with neither. `research/text-only.html` |
-| Value calculator | [Four Questions V2](https://pave.kineticstudio.com/designs/pave/site-src/calculator-questions-v2.html) | Not started | Matt's value calculator, approved October 20 (Teresa and Tim). `calculator/index.html` |
+| Value calculator | V3: `calculator/index.html` | V2 is built, in draft. Update it to V3 and keep it in draft | Approved December 3 (Teresa and Tim). See "The value calculator" |
 | Use cases | [Grid V2](https://pave.kineticstudio.com/designs/pave/site-src/use-cases-grid-v2.html) | Not started | The Pave Agent use cases index, approved October 28 (Teresa, with Tim). `use-cases/index.html` |
 | Use case | [Detail V2](https://pave.kineticstudio.com/designs/pave/site-src/use-case-v2.html?case=pay-complaint) | Not started | One use case, the collection's template page. `use-cases/<id>.html`, one per use case |
 | Hire Pave Agent | [V7](https://pave.kineticstudio.com/?project=pave&view=designs&design=hire-pave-agent%2F07-Pave-Hire-Pave-Agent-V7.html) | Not started | Tim approved it November 6 (V6, with Teresa's notes, which are V7). `hire-pave-agent/index.html`. See "Hire Pave Agent" |
@@ -72,7 +72,7 @@ pages fall back to system fonts.
 | AI maturity roadmap | `research/ai-maturity-total-rewards-roadmap.html` | [Split Header V3](https://pave.kineticstudio.com/designs/pave/site-src/research-light-post-v3.html?post=ai-maturity-total-rewards-roadmap) |
 | Equity benchmarks | `research/pave-transforms-equity-compensation-benchmarks-using-machine-learning.html` | [Split Header V3](https://pave.kineticstudio.com/designs/pave/site-src/research-light-post-v3.html?post=pave-transforms-equity-compensation-benchmarks-using-machine-learning) |
 | No number or image | `research/text-only.html` | [Text Only](https://pave.kineticstudio.com/designs/pave/site-src/research-light-post-v3.html?without=figure,image) |
-| Value calculator | `calculator/index.html` | [Four Questions V2](https://pave.kineticstudio.com/designs/pave/site-src/calculator-questions-v2.html) |
+| Value calculator | `calculator/index.html` | V3, this file |
 | Community | `community/index.html` | [V2](https://studio.kineticstudio.com/?project=pave&view=playground&work=community&frame=designs%2Fcommunity%2F02-Pave-Community-V2.html) |
 | Use cases | `use-cases/index.html` | [Grid V2](https://pave.kineticstudio.com/designs/pave/site-src/use-cases-grid-v2.html) |
 | Answer a pay complaint (and the seven others) | `use-cases/<id>.html` | [Detail V2](https://pave.kineticstudio.com/designs/pave/site-src/use-case-v2.html?case=pay-complaint) |
@@ -195,7 +195,33 @@ sits under the nav on any page type, and the six pages above don't move.
 
 ## The value calculator
 
-Pave approved Four Questions V2 on October 20 (Teresa, with Tim). It is Matt's
+Pave approved V3 on December 3 (Teresa, with Tim). **V2 is already built in
+Webflow as a draft page, so this is an update to it. Keep the page in draft and
+don't publish it: Pave gets a last look first, then Hunter gives the go.**
+
+From V2 to V3, top to bottom (the markup for each is in `calculator/index.html`,
+the styles are in `src/calculator-questions-v3.css`):
+
+1. **Title:** "Answer 4 questions to see what Pave is worth to your company".
+2. **Numbers:** a large blue 1, 2, 3 and 4 above each question (`cq-num`).
+3. **CFO talk track:** it moves under the 2 sliders in question 1 and starts
+   closed, like the risk notes (`details.ct.ct--fold`).
+4. **Removed:** the line above question 2 (`cq-lead`) and the product tags on
+   questions 2, 3 and 4 (`cchips`).
+5. **New, "Your results":** the total and its breakdown, at the top of the blue
+   band that has "Get a tailored estimate" (`cq-results`). Its numbers use the
+   same `data-out` attributes as the header, so the script already fills them.
+   Keep `data-sticky-end` on that band, so the total bar leaves there.
+6. **Call to action title:** "Want these 4 answers run against your actual comp data?"
+
+The math and both scripts are the same as in V2. To check it: 4,500 employees
+gives $38,182,739, 20,000 gives $169,511,951, and 150 gives $304,859, with
+Adherence and Understanding at $0. The header and "Your results" always match.
+
+The new styles read `--blue` (#235cf3) and `--p1-grid-gap` (24px) from
+`src/research-v3.css`. If the Webflow page doesn't define them, set them there.
+
+The calculator is Matt's
 v21 value calculator (his formulas, his copy, his default of $38,182,739 at
 4,500 employees) on the research pages' light style. Unlike the other pages
 it stays live: the markup is written in as it first renders, and three files
@@ -220,8 +246,8 @@ run it.
   - `data-copy-button` copies the talk track
   - `data-sticky-total` the running total bar: it appears once the header's
     total scrolls away and leaves at `data-sticky-end` (the call to action)
-- **Styles:** `src/calculator-v21.css` (Four Questions V2 is `.calc--q2`: the
-  header aligned at the top, the sliders in Pave's purples).
+- **Styles:** `src/calculator-v21.css` (`.calc--q2`: the header aligned at the
+  top, the sliders in Pave's purples), then `src/calculator-questions-v3.css`.
 
 **In Webflow,** the suggestion: build the layout and copy as native elements
 so Pave edits the words in the Editor, keep the attributes above on the
