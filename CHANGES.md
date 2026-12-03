@@ -4,6 +4,23 @@ Newest first. Each entry says what changed since the one below it, so you
 only need to update what's listed. (This file was CHANGELOG.md until
 November 16.)
 
+## December 3, 2026 (2): a link for each Articles category (since December 3, Community staging check)
+
+Pave's engineers are starting a blog, and Sasha needs a link that opens Articles
+on one category, like `/insights/articles?category=eng-blog`.
+
+- **New: `webflow/articles-categories.js`**, a drop-in for the live Articles page.
+  It replaces the whole `articles()` function in that page's script. The README's
+  "Category links" section has the 2 edits.
+- **What it does:** a category link opens at the list with that category picked,
+  and picking a category updates the address so it can be copied. An unknown
+  category shows All. Any category Pave adds gets a link by itself.
+- **Also fixed:** the featured article was missing from its own category. It now
+  only sits out of All, where it's already at the top.
+- **Changed to match:** `src/insights.js` (`articlesV2()`) and
+  `insights/articles/index.html`.
+- **Unchanged:** how the page looks, the CMS, and every other page.
+
 ## December 3, 2026: Community, after the staging check (since December 2, Community)
 
 - **New: `og/community-og.jpg`**, the page's link preview (1200x630). Upload it as

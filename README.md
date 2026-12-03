@@ -354,6 +354,24 @@ snapshot of the CMS). In Webflow the collection lists replace the script.
 - **Styles:** `src/insights.css` and `src/insights-v2.css` on top of the
   research styles (`.in--v2`).
 
+### Category links (Articles)
+
+Each category on Articles has its own link: the category's name in lowercase with
+dashes, so "Culture & Total Rewards" is
+`/insights/articles?category=culture-total-rewards`. Renaming a category changes
+its link. There's nothing to set up per category.
+
+In the live Articles page's script, 2 edits:
+
+1. Replace the whole `articles()` function with the one in
+   `webflow/articles-categories.js`.
+2. Near the end of the same script, change
+   `'[data-dedupe], [data-articles]'` to
+   `'[data-dedupe]:not([data-rows]), [data-articles]'`. The new function handles
+   the featured article itself, so it can stay in its own category.
+
+Tested on a copy of the live page in Chrome and WebKit, with all 371 articles.
+
 New CMS fields, all optional: Kind (Guides), Format, Host and Date (To)
 (Webinars), Updated date (Blog Posts, if it isn't there yet). Everything
 else uses fields Pave already has.

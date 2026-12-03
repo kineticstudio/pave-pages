@@ -196,26 +196,34 @@
     draw('All');
   }
 
+  // Each category has its own link: /insights/articles?category=equity-compensation.
+  function slug(name) { return (name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
   function articlesV2(data) {
     var all = listed(data), top = pick(all);
     set('[data-featured]', featured(top, top.featured ? 'Featured' : 'Latest'));
-    var list = all.filter(function (a) { return a !== top; });
-    var cats = data.categories.filter(function (c) { return list.some(function (a) { return a.category === c; }); });
+    var cats = data.categories.filter(function (c) { return all.some(function (a) { return a.category === c; }); });
     set('[data-cats]', ['All'].concat(cats).map(function (c, i) {
       return '<button class="in-cat" type="button" data-cat="' + esc(c) + '" aria-pressed="' + (i === 0) + '">' + esc(c) + '</button>';
     }).join(''));
-    set('[data-rows]', '<div class="lg in-lg">' + list.map(articleRow).join('') + '</div>');
+    set('[data-rows]', '<div class="lg in-lg">' + all.map(articleRow).join('') + '</div>');
+    // The featured article sits out of All, where it's already at the top, but stays in its own category.
+    var first = root.querySelectorAll('.in-row')[all.indexOf(top)];
     var draw = function (cat) {
-      root.querySelectorAll('.in-row').forEach(function (r) { r.hidden = cat !== 'All' && r.getAttribute('data-cat') !== cat; });
+      root.querySelectorAll('.in-cat').forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-cat') === cat)); });
+      root.querySelectorAll('.in-row').forEach(function (r) { r.hidden = cat === 'All' ? r === first : r.getAttribute('data-cat') !== cat; });
       more('[data-rows]', '.in-row', 8);
     };
     root.querySelectorAll('.in-cat').forEach(function (b) {
       b.addEventListener('click', function () {
-        root.querySelectorAll('.in-cat').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-        draw(b.getAttribute('data-cat'));
+        var cat = b.getAttribute('data-cat'), url = new URL(location.href);
+        if (cat === 'All') url.searchParams.delete('category'); else url.searchParams.set('category', slug(cat));
+        history.replaceState(history.state, '', url);
+        draw(cat);
       });
     });
-    draw('All');
+    var asked = slug(param('category')), linked = asked && cats.filter(function (c) { return slug(c) === asked; })[0];
+    draw(linked || 'All');
+    if (linked) root.querySelector('[data-rows]').closest('section').scrollIntoView({ behavior: 'instant', block: 'start' });
   }
 
   // Embedded video stays in the story, at 16:9 (Sasha: the hole was the video).
