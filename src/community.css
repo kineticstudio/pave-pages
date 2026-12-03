@@ -482,3 +482,8 @@
     text-overflow: ellipsis;
   }
 }
+
+/* The Industry events jump link: leave room above the heading, like the other sections */
+.cm-sub {
+  scroll-margin-top: 86px;
+}

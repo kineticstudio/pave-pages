@@ -134,6 +134,7 @@ the video's first frame.
 | Use cases | `use-cases-og.jpg` | | For when the page is approved; its hero doesn't move |
 | Hire Pave Agent | `hire-pave-agent-og.jpg` | `hire-pave-agent-og.mp4` (8s) | The gradient drifting under the headline as market data flows in (pinned to the `og-2026-11-06` tag) |
 | Insights | `insights-og.jpg` | | On the four Insights main pages; the Glow hero holds still, so no video |
+| Community | `community-og.jpg` | | Same hero as Insights, so no video |
 
 `research/index.html` and `calculator/index.html` carry the tags in their
 `<head>`, pointing at the files here through jsDelivr (pinned to the

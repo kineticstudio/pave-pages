@@ -4,6 +4,18 @@ Newest first. Each entry says what changed since the one below it, so you
 only need to update what's listed. (This file was CHANGELOG.md until
 November 16.)
 
+## December 3, 2026: Community, after the staging check (since December 2, Community)
+
+- **New: `og/community-og.jpg`**, the page's link preview (1200x630). Upload it as
+  the Open Graph image in the page's settings. There's no video.
+- **Changed: `src/community.css`**, 1 rule at the end: `.cm-sub` has
+  `scroll-margin-top: 86px`, so the Industry events link at the top of the page
+  stops with room above the heading, like the other 4.
+- **To match on staging, already in the reference:** the hero has 80 to 124px
+  under the photos (`clamp(80px, 8vw, 124px)`, 115px at 1440; staging has 36px),
+  and on phones "Send request" is full width like the other 2 form buttons.
+- **Unchanged:** the markup, the copy, the links and every other page.
+
 ## December 2, 2026 (2): Community (since December 2, Customers quotes as cards)
 
 - **New: Community** (`community/index.html`), approved for dev by Teresa on
