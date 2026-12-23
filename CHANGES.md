@@ -4,6 +4,17 @@ Newest first. Each entry says what changed since the one below it, so you
 only need to update what's listed. (This file was CHANGELOG.md until
 November 16.)
 
+## December 23, 2026: the AMI video on the Pave Agent page and pricing (since December 3 (3), the value calculator V3)
+
+Approved by Pave (Katie, with Sasha) on December 23, for the live site.
+
+- **New: `ami-video/agent.html`**, the live Pave Agent page with a new video section before
+  "Control. Credibility. Confidence."
+- **New: `ami-video/pricing.html`**, the live pricing page with a new video section after the
+  plans, before the quotes.
+- **New: `src/ami-video.css`, `src/ami-video.js`, `src/media/ami/ami-poster.jpg`.**
+- **Unchanged:** every other page and file. The README's "AMI video" section has the details.
+
 ## December 3, 2026 (3): the value calculator, V3 (since October 20, V2)
 
 Approved by Pave (Teresa and Tim) on December 3. It updates the V2 page that's in

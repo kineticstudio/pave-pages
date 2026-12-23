@@ -1,0 +1,49 @@
+/* AMI video (approved by Katie Dec 23): Andrew's Agentic Market Intelligence video on the
+   Pave Agent page (its own module above Control. Credibility. Confidence.) and on pricing
+   (after the plans, before the quotes). The poster shows first; YouTube (nocookie) loads only
+   when someone presses play, so nothing loads before a cookie choice. The .ami-split rules are
+   for the 50/50 option Pave didn't pick: not needed in Webflow. */
+.ami-player { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 26px; background: #021340; isolation: isolate; }
+.ami-player img, .ami-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+.ami-player img { object-fit: cover; transition: transform .6s cubic-bezier(.2, .8, .2, 1); }
+.ami-play { position: absolute; inset: 0; display: flex; align-items: flex-start; justify-content: flex-start; padding: 24px; border: 0; background: none; cursor: pointer; color: #fff; font: inherit; }
+.ami-play-pill { display: inline-flex; align-items: center; gap: 12px; height: 52px; padding: 0 22px 0 8px; border-radius: 12px; background: #235cf3; font-size: 16px; font-weight: 500; letter-spacing: -.2px; transition: background-color .3s cubic-bezier(.2, .8, .2, 1); }
+.ami-play-pill i { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 8px; background: rgba(255, 255, 255, .16); }
+.ami-play-pill i::before { content: ""; margin-left: 3px; border-style: solid; border-width: 7px 0 7px 11px; border-color: transparent transparent transparent #fff; }
+.ami-play-pill span { opacity: .72; font-weight: 400; }
+.ami-play:hover .ami-play-pill { background: #3a6ff5; }
+.ami-player:hover img { transform: scale(1.015); }
+.ami-player.is-playing .ami-play, .ami-player.is-playing img { display: none; }
+
+/* Pave Agent, option 1: its own module above Control. Credibility. Confidence. */
+.ami-agent-module .agent_section-head { margin-bottom: 56px; }
+.ami-agent-module .ami-player { max-width: 1080px; margin: 0 auto; }
+.section_ami-video .padding-section-agent { padding-bottom: 0; }
+
+/* Pave Agent, option 2: the existing head as a 50/50, text left, video right. */
+.ami-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; align-items: center; margin-bottom: 64px; text-align: left; }
+.ami-split .heading-style-h2 { margin: 12px 0 24px; }
+.ami-split .agent_lead { max-width: 520px; }
+
+/* Pricing: after the plans and the comparison, before the quotes. */
+.section_ami-pricing { background: #fff; color: #101014; padding: 24px 0 120px; }
+.ami-pricing { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; align-items: center; text-align: left; }
+.ami-pricing h2 { margin: 0 0 20px; font-family: Aeonik, Arial, sans-serif; font-size: 48px; line-height: 1.1; font-weight: 500; letter-spacing: -.72px; }
+.ami-pricing p { margin: 0 0 32px; max-width: 440px; font-size: 18px; line-height: 1.5; font-weight: 300; color: rgba(16, 16, 20, .72); }
+.ami-pricing .px-btn { display: inline-flex; align-items: center; height: 48px; text-decoration: none; }
+.section_compare.has-ami { padding-bottom: 72px; }
+
+@media (max-width: 991px) {
+  .ami-split, .ami-pricing { grid-template-columns: 1fr; gap: 40px; }
+  .ami-pricing h2 { font-size: 40px; }
+}
+@media (max-width: 640px) {
+  .ami-player { border-radius: 20px; }
+  .ami-play { padding: 12px; }
+  .ami-play-pill { height: 40px; gap: 10px; padding: 0 14px 0 5px; font-size: 14px; border-radius: 10px; }
+  .ami-play-pill i { width: 30px; height: 30px; border-radius: 7px; }
+  .ami-agent-module .agent_section-head { margin-bottom: 36px; }
+  .ami-pricing h2 { font-size: 34px; }
+  .section_ami-pricing { padding-bottom: 88px; }
+}
+@media (prefers-reduced-motion: reduce) { .ami-player img, .ami-play-pill { transition: none; } }

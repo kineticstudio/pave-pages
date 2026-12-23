@@ -26,6 +26,7 @@ Webflow, so these get built in Webflow now. They'd like to review next week.
 | Customers: quotes as cards (V2) | [V2](https://studio.kineticstudio.com/?project=pave&view=playground&work=customers&frame=designs%2Fcustomers%2F02-Pave-Customers-V2.html) | Approved by Tim December 2, live by the morning of December 3 | The live Customers page plus quote cards; the quote carousel goes. `customers/index.html` |
 | Community | [V2](https://studio.kineticstudio.com/?project=pave&view=playground&work=community&frame=designs%2Fcommunity%2F02-Pave-Community-V2.html) | Approved for dev by Teresa December 2 | New page. The 3 forms wait on Bekka's Marketo forms. `community/index.html`. See "Community" |
 | Product updates | [Round three](https://pave.kineticstudio.com/?project=pave&view=designs&design=product-updates%2F04-Pave-Product-Updates-V3.html) | Not started | New page and CMS collection, design approved for dev November 16 (Teresa); Pave's content is still to come. `product-updates/index.html`, one `product-updates/<id>.html` per update. See "Product updates" |
+| AMI video | [Pave Agent](https://studio.kineticstudio.com/?project=pave&view=designs&design=ami-video/04-Pave-Agent-AMI-Video.html), [Pricing](https://studio.kineticstudio.com/?project=pave&view=designs&design=ami-video/05-Pricing-AMI-Video-Final.html) | Approved by Pave December 23, to build on the live pages | Andrew's AMI video added to 2 live pages. `ami-video/agent.html`, `ami-video/pricing.html`. See "AMI video" |
 
 The design links open each page on its own. On the review site the research
 pages still show the older nav they were reviewed with; here they carry the
@@ -542,6 +543,35 @@ It's built on Hire Pave Agent's system, so most of it is already in Webflow:
 - "[date and list year to be supplied]" under the Forbes AI 50 dots
 - "[Survey date and sample size to be supplied.]" under the survey numbers
 - 2 of the evaluation questions say "Pave's answer to come."
+
+## AMI video
+
+Approved December 23 (Katie, with Sasha): add Andrew's Agentic Market Intelligence
+video ([YouTube](https://www.youtube.com/watch?v=i_kBU0TysRE), about 2 minutes) to 2
+live pages. Everything else on both pages stays as it is. Pave wants it on the live site.
+
+- **Pave Agent page** (`ami-video/agent.html`): a new section right before the
+  "Control. Credibility. Confidence." section (`section_agent-platform`). It reuses that
+  section's own classes (`agent_section-head agent_centered`, `agent_eyebrow`,
+  `heading-style-h2 is-agent`, `agent_lead`), so only the player is new.
+  Eyebrow "Agentic Market Intelligence", headline "Know where to start with compensation data"
+  (no period), lead "Andrew walks through Agentic Market Intelligence and where it helps your team start."
+- **Pricing page** (`ami-video/pricing.html`): a new section (`section_ami-pricing`) right
+  after the plan comparison and before the quotes (`section_quotes`). Text on the left (5fr),
+  video on the right (7fr). Headline "Meet Agentic Market Intelligence" (no period), the line
+  under it, and a blue "See the plan" button (the page's own `px-btn px-btn--blue`) that
+  scrolls to the Agentic Market Intelligence plan card. The comparison section above gets 72px
+  of bottom padding (`.section_compare.has-ami`).
+- **The player** (`.ami-player`): 16:9, 26px radius, navy `#021340` behind the poster. The
+  poster (`src/media/ami/ami-poster.jpg`, 1280x720) shows first, with a blue pill top left,
+  "Watch Andrew explain AMI" and "2 min" (top left so it never covers the video's subtitles;
+  smaller on phones). Clicking it swaps in a `youtube-nocookie.com` embed with autoplay. No
+  YouTube request happens before the click, so it sets no cookies before a choice; keep it that
+  way (no Webflow Video element, which loads YouTube on page load).
+- **Files:** `src/ami-video.css` (all the rules, breakpoints at 991px and 640px, reduced motion)
+  and `src/ami-video.js` (the play click and the plan scroll). The 50/50 `.ami-split` rules can
+  be skipped.
+- **Check:** desktop and phone, the play click, and that See the plan lands on the AMI card.
 
 ## Customers: quotes as cards (V2)
 
