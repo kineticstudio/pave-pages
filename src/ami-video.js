@@ -6,9 +6,13 @@ document.addEventListener('click', function (e) {
   f.title = box.dataset.title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
   box.appendChild(f); box.classList.add('is-playing');
 });
-// Pricing: "See the plan" goes to the Agentic Market Intelligence plan card.
+// Pricing: "See the plan" goes to the Agentic Market Intelligence plan card, clear of the fixed nav.
+// It listens in the capture phase and stops there, so the page's own anchor scroll (which puts the card
+// under the nav) never runs.
 document.addEventListener('click', function (e) {
   var a = e.target.closest('[data-ami-plan]'); if (!a) return;
-  var c = document.querySelector('[data-plan="Agentic Market Intelligence"]'); if (!c) return;
-  e.preventDefault(); c.scrollIntoView({ behavior: 'smooth', block: 'center' });
-});
+  var c = document.querySelector('#ami-plan, [data-plan="Agentic Market Intelligence"]'); if (!c) return;
+  e.preventDefault(); e.stopImmediatePropagation();
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: c.getBoundingClientRect().top + window.pageYOffset - 120, behavior: calm ? 'auto' : 'smooth' });
+}, true);

@@ -4,6 +4,13 @@ Newest first. Each entry says what changed since the one below it, so you
 only need to update what's listed. (This file was CHANGELOG.md until
 November 16.)
 
+## December 24, 2026: See the plan lands below the nav (since December 23, the AMI video)
+
+- **Changed: `src/ami-video.js`**, only the second listener ("See the plan"). On the live pricing
+  page the button scrolled the Agentic Market Intelligence card to the very top, so the nav covered
+  its name. It now stops 120px lower. Replace that listener; the play click is the same.
+- **Unchanged:** the Pave Agent page, the CSS, the poster and every other file.
+
 ## December 23, 2026: the AMI video on the Pave Agent page and pricing (since December 3 (3), the value calculator V3)
 
 Approved by Pave (Katie, with Sasha) on December 23, for the live site.
